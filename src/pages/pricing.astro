@@ -1,0 +1,385 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, withBase } from '../config/site';
+
+const tiers = siteConfig.pricingTiers;
+const extras = siteConfig.pricingExtras;
+const discounts = siteConfig.discountOffers;
+---
+
+<BaseLayout
+  title="قیمتیں اور پرائسنگ پلان"
+  description="جامعہ حفظ منیجر کے پرائسنگ پلانز۔ 50 طلباء تک مکتب پلان مفت، اور بڑے مدارس و ملٹی برانچ کے لیے الگ پیکیجز۔"
+  activeNav="pricing"
+>
+  <div class="page-banner">
+    <h1>قیمتیں اور پرائسنگ پلان</h1>
+    <p>
+      ہر سائز کے مدرسے، مکتب اور جامعہ کے لیے الگ پرائسنگ پلان۔ 50 طلباء تک مکتب پلان مفت دستیاب ہے، اور بڑی تنظیموں کے لیے ملٹی برانچ نیٹ ورک پیکیج موجود ہے۔
+    </p>
+  </div>
+
+  <!-- بلنگ سائیکل سوئچ (ماہانہ / سالانہ) -->
+  <div class="billing-toggle-wrap">
+    <span style="font-weight: 700; color: var(--text);">ادائیگی کی مدت منتخب کریں:</span>
+    <div class="billing-toggle" role="tablist" aria-label="ادائیگی کی مدت">
+      <button
+        type="button"
+        id="btnMonthly"
+        class="billing-toggle-btn active"
+        role="tab"
+        aria-selected="true"
+      >
+        ماہانہ ادائیگی
+      </button>
+      <button
+        type="button"
+        id="btnAnnual"
+        class="billing-toggle-btn"
+        role="tab"
+        aria-selected="false"
+      >
+        سالانہ ادائیگی (2 ماہ مفت!)
+      </button>
+    </div>
+  </div>
+
+  <!-- پرائسنگ کارڈز گرڈ -->
+  <section class="pricing-grid" aria-label="پرائسنگ پلانز">
+    {tiers.map((tier) => (
+      <div class={`pricing-card ${tier.isPopular ? 'popular' : ''}`}>
+        <div class="pricing-header">
+          <div class="pricing-badge-row">
+            <span class={`pricing-badge ${tier.isPopular ? 'accent' : ''}`}>
+              {tier.badge}
+            </span>
+            <span class="pricing-limit">{tier.studentLimitText}</span>
+          </div>
+          <h2 class="pricing-name">{tier.name}</h2>
+        </div>
+
+        <div class="pricing-amount-block">
+          <div
+            class="pricing-number"
+            data-monthly={tier.monthlyPrice}
+            data-annual={tier.annualPrice}
+            data-isfree={tier.isFree ? 'true' : 'false'}
+          >
+            {tier.isFree ? (
+              <span>0 روپے</span>
+            ) : (
+              <span class="price-val">{tier.monthlyPrice.toLocaleString('ur-PK')} روپے</span>
+            )}
+          </div>
+          <div class="pricing-period">
+            {tier.isFree ? 'مفت پلان' : <span class="period-text">ماہانہ بنیاد پر</span>}
+          </div>
+        </div>
+
+        <p class="pricing-desc">{tier.description}</p>
+
+        <ul class="pricing-features-list">
+          {tier.features.map((feat) => (
+            <li class="pricing-feature-item">{feat}</li>
+          ))}
+        </ul>
+
+        <div class="pricing-action">
+          <a
+            href={withBase(`/demo?plan=${tier.id}`)}
+            class={`btn ${tier.isPopular ? 'btn-popular-cta' : 'btn-card-primary'}`}
+          >
+            {tier.ctaLabel}
+          </a>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <!-- اضافی کوٹہ اور توسیع -->
+  <section class="card" style="margin-bottom: 28px;">
+    <h2 class="section-heading" style="font-size: 1.25rem;">300 سے زائد طلباء اور اضافی شاخیں</h2>
+    <p style="color: var(--muted); margin-top: 0;">
+      اگر آپ کے مدرسے میں طلباء کی تعداد 300 سے زائد ہو تو خصوصی پلان کے لیے رابطہ کریں، یا ملٹی برانچ نیٹ ورک میں شاخیں بڑھائیں:
+    </p>
+
+    <div class="extras-grid">
+      {extras.map((extra) => (
+        <div class="extra-card">
+          <h3 class="extra-title">{extra.title}</h3>
+          <div class="extra-rate">{extra.rate}</div>
+          <p style="margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.7;">
+            {extra.detail}
+          </p>
+        </div>
+      ))}
+    </div>
+    <div style="margin-top: 14px;">
+      <a href={withBase('/demo?plan=over-300')} class="btn btn-card-primary">300 سے زائد طلباء کے لیے رابطہ کریں</a>
+    </div>
+  </section>
+
+  <!-- ڈسکاؤنٹ آفرز -->
+  <section class="card" style="margin-bottom: 28px;">
+    <h2 class="section-heading" style="font-size: 1.25rem;">خصوصی رعایتیں اور ڈسکاؤنٹ آفرز</h2>
+    <p style="color: var(--muted); margin-top: 0;">
+      مدارسِ دینیہ کے مالی نظم و ضبط میں آسانی اور باقاعدگی کی ترغیب کے لیے خصوصی رعایتی پیکیجز:
+    </p>
+
+    <div class="discounts-grid">
+      {discounts.map((discount) => (
+        <div class="discount-card">
+          <span class="discount-badge">{discount.badge}</span>
+          <h3 class="discount-title">{discount.title}</h3>
+          <p style="margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.7;">
+            {discount.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- فیچرز کا موازنہ جدول -->
+  <section class="card" style="margin-bottom: 28px;">
+    <h2 class="section-heading" style="font-size: 1.25rem;">تمام پلانز کا تفصیلی تقابلی جائزہ</h2>
+    <p style="color: var(--muted); margin-top: 0;">
+      ایک نظر میں دیکھیں کہ کس پلان میں کون کون سی سہولیات اور دائرہ کار دستیاب ہے:
+    </p>
+
+    <div class="table-responsive">
+      <table class="rtl-table">
+        <thead>
+          <tr>
+            <th style="min-width: 170px;">سہولت / فیچر</th>
+            <th>مکتب پلان (مفت)</th>
+            <th>معیاری مدرسہ</th>
+            <th>بڑا جامعہ</th>
+            <th>سپر ایڈمن نیٹ ورک</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>طلباء کی حد</strong></td>
+            <td>1 تا 50 طلباء</td>
+            <td>51 تا 150 طلباء</td>
+            <td>151 تا 300 طلباء</td>
+            <td>3 تا 5 شاخیں (توسیع پذیر)</td>
+          </tr>
+          <tr>
+            <td><strong>شاخوں کی تعداد</strong></td>
+            <td>1 شاخ</td>
+            <td>1 شاخ</td>
+            <td>1 شاخ</td>
+            <td>بیک وقت متعدد شاخیں</td>
+          </tr>
+          <tr>
+            <td><strong>داخلہ و یومیہ حاضری</strong></td>
+            <td>مکمل دستیاب</td>
+            <td>مکمل دستیاب</td>
+            <td>مکمل دستیاب</td>
+            <td>ہر شاخ میں آزادانہ</td>
+          </tr>
+          <tr>
+            <td><strong>ماہانہ تعلیمی جائزہ (سبق، سبقی، منزل)</strong></td>
+            <td>دستیاب</td>
+            <td>دستیاب</td>
+            <td>دستیاب</td>
+            <td>دستیاب</td>
+          </tr>
+          <tr>
+            <td><strong>فیس کارڈز و بقایا جات رسیدیں</strong></td>
+            <td>بنیادی</td>
+            <td>مکمل خودکار</td>
+            <td>مکمل خودکار</td>
+            <td>مرکزی مالیاتی نگرانی</td>
+          </tr>
+          <tr>
+            <td><strong>امتحانات و رزلٹ کارڈز</strong></td>
+            <td>محدود</td>
+            <td>مکمل ششماہی و سالانہ</td>
+            <td>مکمل ششماہی و سالانہ</td>
+            <td>ہر شاخ کے الگ رزلٹ</td>
+          </tr>
+          <tr>
+            <td><strong>اساتذہ کی تنخواہ (پے رول)</strong></td>
+            <td>دستیاب نہیں</td>
+            <td>مکمل دستیاب</td>
+            <td>مکمل دستیاب</td>
+            <td>تمام شاخوں کا پے رول</td>
+          </tr>
+          <tr>
+            <td><strong>اساتذہ کے الگ لاگ ان</strong></td>
+            <td>1 تا 2 اساتذہ</td>
+            <td>تا 10 اساتذہ</td>
+            <td>لامحدود اساتذہ</td>
+            <td>لامحدود اساتذہ فی شاخ</td>
+          </tr>
+          <tr>
+            <td><strong>مرکزی سپر ایڈمن ڈیش بورڈ</strong></td>
+            <td>دستیاب نہیں</td>
+            <td>دستیاب نہیں</td>
+            <td>دستیاب نہیں</td>
+            <td>مکمل خودمختار کنٹرول</td>
+          </tr>
+          <tr>
+            <td><strong>نئی شاخیں بنانا و معطل کرنا</strong></td>
+            <td>دستیاب نہیں</td>
+            <td>دستیاب نہیں</td>
+            <td>دستیاب نہیں</td>
+            <td>مکمل اختیار</td>
+          </tr>
+          <tr>
+            <td><strong>ڈیٹا بیک اپ و ایکسل ایکسپورٹ</strong></td>
+            <td>بنیادی ریکارڈ اور ایکسپورٹ</td>
+            <td>کلاؤڈ بیک اپ</td>
+            <td>کلاؤڈ بیک اپ</td>
+            <td>کلاؤڈ بیک اپ + ترجیحی سپورٹ</td>
+          </tr>
+          <tr>
+            <td><strong>ماہانہ فیس</strong></td>
+            <td><strong>0 روپے</strong></td>
+            <td><strong>1,500 روپے</strong></td>
+            <td><strong>2,500 روپے</strong></td>
+            <td><strong>10,000 روپے</strong></td>
+          </tr>
+          <tr>
+            <td><strong>سالانہ یکمشت فیس (2 ماہ مفت)</strong></td>
+            <td><strong>0 روپے</strong></td>
+            <td><strong>15,000 روپے</strong></td>
+            <td><strong>25,000 روپے</strong></td>
+            <td><strong>100,000 روپے</strong></td>
+          </tr>
+          <tr>
+            <td><strong>کارروائی</strong></td>
+            <td>
+              <a href={withBase('/demo?plan=maktab-free')} class="btn btn-card-primary" style="padding: 6px 14px; font-size: 0.88rem;">مفت درخواست</a>
+            </td>
+            <td>
+              <a href={withBase('/demo?plan=standard-madrasa')} class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.88rem;">منتخب کریں</a>
+            </td>
+            <td>
+              <a href={withBase('/demo?plan=large-jamia')} class="btn btn-card-primary" style="padding: 6px 14px; font-size: 0.88rem;">منتخب کریں</a>
+            </td>
+            <td>
+              <a href={withBase('/demo?plan=super-admin-network')} class="btn btn-card-primary" style="padding: 6px 14px; font-size: 0.88rem;">منتخب کریں</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- اکثر پوچھے جانے والے سوالات -->
+  <section class="card" style="margin-bottom: 28px;">
+    <h2 class="section-heading" style="font-size: 1.25rem;">پرائسنگ سے متعلق عمومی سوالات</h2>
+    <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px;">
+      <div style="border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+        <h3 style="margin: 0 0 6px 0; font-size: 1.05rem; color: var(--accent);">کیا 50 طلباء تک مکتب پلان مفت دستیاب ہے؟</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.7;">
+          جی ہاں، چھوٹے مکاتب اور محلہ مساجد کے حلقوں کی آسانی کے لیے 50 طلباء تک کا مکتب پلان مفت رکھا گیا ہے۔ کسی بھی آئندہ پالیسی تبدیلی کی تفصیل شرائط و ضوابط کے مطابق ہوگی۔
+        </p>
+      </div>
+      <div style="border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+        <h3 style="margin: 0 0 6px 0; font-size: 1.05rem; color: var(--accent);">کیا سافٹ ویئر شروع کرنے کے کوئی اضافی یا پوشیدہ اخراجات ہیں؟</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.7;">
+          کوئی الگ سیٹ اپ فیس یا انسٹالیشن چارجز نہیں۔ منتخب کردہ پلان کے مطابق مقررہ ماہانہ یا سالانہ فیس ہی لاگو ہوتی ہے۔
+        </p>
+      </div>
+      <div style="border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+        <h3 style="margin: 0 0 6px 0; font-size: 1.05rem; color: var(--accent);">سالانہ رعایت کا فائدہ کیسے اٹھایا جا سکتا ہے؟</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.7;">
+          اگر آپ سالانہ بنیاد پر یکمشت ادائیگی کریں تو 12 ماہ کی سروس 10 ماہ کی فیس میں فراہم کی جاتی ہے۔
+        </p>
+      </div>
+      <div style="border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+        <h3 style="margin: 0 0 6px 0; font-size: 1.05rem; color: var(--accent);">کیا بعد میں طلباء بڑھنے پر پلان اپ گریڈ کیا جا سکتا ہے؟</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.7;">
+          جی بالکل، آپ کا سابقہ تمام ریکارڈ جوں کا توں محفوظ رہے گا اور آپ ایک کلک پر اپنا پلان اپ گریڈ کر سکتے ہیں۔
+        </p>
+      </div>
+      <div>
+        <h3 style="margin: 0 0 6px 0; font-size: 1.05rem; color: var(--accent);">فیس کی ادائیگی کے کیا طریقے دستیاب ہیں؟</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.7;">
+          آپ آن لائن بینک اکاؤنٹ ٹرانسفر، جاز کیش (JazzCash)، ایزی پیسہ (Easypaisa) یا کراس چیک کے ذریعے باآسانی ادائیگی کر سکتے ہیں۔ باقاعدہ تصدیقی رسید فراہم کی جاتی ہے۔
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- اختتامی رہنمائی -->
+  <div style="text-align: center; padding-block: 20px;">
+    <h2 style="font-size: 1.35rem; color: var(--accent); margin: 0 0 10px 0;">اپنے مدرسے کے لیے مناسب پلان منتخب کرنے میں رہنمائی درکار ہے؟</h2>
+    <p style="color: var(--muted); margin: 0 0 16px 0;">
+      ہماری ٹیم آپ کے ادارے کی ضروریات کے مطابق بہترین مشورہ فراہم کرنے کے لیے حاضر ہے۔
+    </p>
+    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+      <a href={withBase('/demo')} class="btn btn-secondary">ڈیمو دیکھیں اور رابطہ کریں</a>
+      <a href={withBase('/feedback')} class="btn btn-card-secondary">مشورہ یا رائے ارسال کریں</a>
+    </div>
+  </div>
+
+  <!-- کلائنٹ سائیڈ اسکرپٹ برائے ماہانہ / سالانہ سوئچ -->
+  <script is:inline>
+    (function () {
+      var btnM = document.getElementById('btnMonthly');
+      var btnA = document.getElementById('btnAnnual');
+      var numEls = document.querySelectorAll('.pricing-number');
+      var periodEls = document.querySelectorAll('.period-text');
+
+      function setCycle(isAnnual) {
+        if (!btnM || !btnA) return;
+
+        if (isAnnual) {
+          btnA.classList.add('active');
+          btnA.setAttribute('aria-selected', 'true');
+          btnM.classList.remove('active');
+          btnM.setAttribute('aria-selected', 'false');
+
+          numEls.forEach(function (el) {
+            var isFree = el.getAttribute('data-isfree') === 'true';
+            if (isFree) return;
+            var ann = parseInt(el.getAttribute('data-annual') || '0', 10);
+            var valEl = el.querySelector('.price-val');
+            if (valEl) {
+              valEl.textContent = ann.toLocaleString('ur-PK') + ' روپے';
+            }
+          });
+
+          periodEls.forEach(function (p) {
+            p.textContent = 'سالانہ ادائیگی (2 ماہ مفت)';
+          });
+        } else {
+          btnM.classList.add('active');
+          btnM.setAttribute('aria-selected', 'true');
+          btnA.classList.remove('active');
+          btnA.setAttribute('aria-selected', 'false');
+
+          numEls.forEach(function (el) {
+            var isFree = el.getAttribute('data-isfree') === 'true';
+            if (isFree) return;
+            var mon = parseInt(el.getAttribute('data-monthly') || '0', 10);
+            var valEl = el.querySelector('.price-val');
+            if (valEl) {
+              valEl.textContent = mon.toLocaleString('ur-PK') + ' روپے';
+            }
+          });
+
+          periodEls.forEach(function (p) {
+            p.textContent = 'ماہانہ بنیاد پر';
+          });
+        }
+      }
+
+      if (btnM) {
+        btnM.addEventListener('click', function () {
+          setCycle(false);
+        });
+      }
+      if (btnA) {
+        btnA.addEventListener('click', function () {
+          setCycle(true);
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

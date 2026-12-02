@@ -1,0 +1,270 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../config/site';
+
+interface ShotItem {
+  label: string;
+  src: string;
+  isMobile?: boolean;
+  width?: number;
+  height?: number;
+}
+
+function getShotDimensions(src: string, isMobile?: boolean): { width: number; height: number } {
+  if (isMobile) return { width: 390, height: 844 };
+  if (src.includes('dashboard-desktop.webp')) return { width: 1280, height: 1991 };
+  if (src.includes('dashboard-dark.webp')) return { width: 1280, height: 1998 };
+  return { width: 1280, height: 820 };
+}
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('tabs'))
+    .filter((e) => e.data.slug !== 'ai-ustad')
+    .sort((a, b) => a.data.order - b.data.order);
+
+  return entries.map((entry, idx) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      entry,
+      prevEntry: idx > 0 ? entries[idx - 1] : null,
+      nextEntry: idx < entries.length - 1 ? entries[idx + 1] : null
+    }
+  }));
+}
+
+const { entry, prevEntry, nextEntry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const extraSubViews: Record<string, ShotItem[]> = {
+  admissions: [
+    { label: 'تمام طلباء (کمپیوٹر)', src: '/screenshots/admissions-desktop.webp' },
+    { label: 'نیا داخلہ فارم', src: '/screenshots/admissions-new-desktop.webp' },
+    { label: 'تمام کلاسز و طلباء خانہ', src: '/screenshots/admissions-classes-desktop.webp' },
+    { label: 'موبائل منظر', src: '/screenshots/admissions-mobile.webp', isMobile: true }
+  ],
+  fees: [
+    { label: 'فیس رپورٹس (کمپیوٹر)', src: '/screenshots/fees-reports-desktop.webp' },
+    { label: 'نئی فیس وصولی فارم', src: '/screenshots/fees-record-desktop.webp' },
+    { label: 'موبائل منظر', src: '/screenshots/fees-mobile.webp', isMobile: true }
+  ],
+  monthly: [
+    { label: 'اندراج ماہانہ جائزہ', src: '/screenshots/monthly-eval-desktop.webp' },
+    { label: 'اندراج ماہانہ خواندگی', src: '/screenshots/monthly-literacy-desktop.webp' },
+    { label: 'ششماہی و سالانہ حفظ فارم', src: '/screenshots/monthly-hifz-form-desktop.webp' },
+    { label: 'موبائل منظر', src: '/screenshots/monthly-mobile.webp', isMobile: true }
+  ],
+  attendance: [
+    { label: 'طلباء کی حاضری', src: '/screenshots/attendance-class-desktop.webp' },
+    { label: 'عملے کی حاضری (آمد و روانگی)', src: '/screenshots/attendance-staff-desktop.webp' },
+    { label: 'کلاس حاضری رپورٹ', src: '/screenshots/attendance-report-desktop.webp' },
+    { label: 'موبائل منظر', src: '/screenshots/attendance-mobile.webp', isMobile: true }
+  ],
+  exams: [
+    { label: 'کلاس کا رزلٹ', src: '/screenshots/exams-result-desktop.webp' },
+    { label: 'اندراج مقدار خواندگی', src: '/screenshots/exams-miqdar-desktop.webp' },
+    { label: 'موبائل منظر', src: '/screenshots/exams-mobile.webp', isMobile: true }
+  ],
+  records: [
+    { label: 'پارہ بہ پارہ 30 پارے ریکارڈ', src: '/screenshots/records-para-desktop.webp' },
+    { label: 'مجموعی حفظ کارکردگی فارم', src: '/screenshots/records-cumulative-desktop.webp' },
+    { label: 'روزانہ و میعادی کارکردگی', src: '/screenshots/records-daily-desktop.webp' },
+    { label: 'موبائل منظر', src: '/screenshots/records-mobile.webp', isMobile: true }
+  ],
+  payroll: [
+    { label: 'ماہانہ تنخواہ شیٹ', src: '/screenshots/payroll-monthly-desktop.webp' },
+    { label: 'پے رول ترتیبات', src: '/screenshots/payroll-settings-desktop.webp' },
+    { label: 'موبائل منظر', src: '/screenshots/payroll-mobile.webp', isMobile: true }
+  ],
+  'login-profile': [
+    { label: 'لاگ ان صفحہ (کمپیوٹر)', src: '/screenshots/login-desktop.webp' },
+    { label: 'پروفائل و سیٹنگز مینیو', src: '/screenshots/profile-settings-desktop.webp' },
+    { label: 'موبائل منظر', src: '/screenshots/login-mobile.webp', isMobile: true }
+  ]
+};
+
+const defaultShots: ShotItem[] = [
+  { label: 'کمپیوٹر منظر', src: d.desktop_screenshot },
+  { label: 'موبائل منظر', src: d.mobile_screenshot, isMobile: true }
+];
+if (d.dark_screenshot) {
+  defaultShots.push({ label: 'ڈارک موڈ منظر', src: d.dark_screenshot });
+}
+
+const shots = (extraSubViews[d.slug] || defaultShots).map((s) => {
+  const dims = getShotDimensions(s.src, s.isMobile);
+  return {
+    ...s,
+    width: dims.width,
+    height: dims.height,
+    resolvedSrc: withBase(s.src)
+  };
+});
+---
+
+<BaseLayout
+  title={d.title_ur}
+  description={d.summary_ur}
+  activeNav="tabs"
+  ogImage={d.desktop_screenshot}
+>
+  <nav aria-label="راستہ" style="margin-top: 18px; color: var(--muted); font-size: 0.92rem;">
+    <a href={withBase('/')}>صفحہ اول</a>
+    {' / '}
+    <a href={withBase('/#tabs')}>تمام ٹیبز</a>
+    {' / '}
+    <span>{d.title_ur}</span>
+  </nav>
+
+  <section class="page-banner">
+    <div class="role-badges" style="margin-bottom: 10px;">
+      <span class="order-badge">شمار {d.order}</span>
+      {d.roles.map((r) => (
+        <span class="role-badge">{r}</span>
+      ))}
+    </div>
+    <h1>{d.title_ur}</h1>
+    <p>{d.summary_ur}</p>
+  </section>
+
+  <section class="shot-viewer-card" aria-label="اسکرین شاٹ گیلری">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+      <h2 class="section-heading" style="margin: 0; font-size: 1.18rem;">
+        عملی اسکرین شاٹس (کمپیوٹر اور موبائل منظر)
+      </h2>
+      <span style="color: var(--muted); font-size: 0.88rem;">
+        تصویر بڑی کر کے دیکھنے کے لیے اس پر کلک کریں
+      </span>
+    </div>
+
+    <div class="shot-switcher" id="shotSwitcher">
+      {shots.map((shot, idx) => (
+        <button
+          type="button"
+          class={`shot-switch-btn ${idx === 0 ? 'active' : ''}`}
+          data-shot-src={shot.resolvedSrc}
+          data-shot-label={shot.label}
+          data-shot-mobile={shot.isMobile ? 'true' : 'false'}
+          data-shot-width={shot.width}
+          data-shot-height={shot.height}
+        >
+          {shot.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="shot-frame">
+      <img
+        id="activeShotImg"
+        src={shots[0].resolvedSrc}
+        alt={`${d.title_ur} — ${shots[0].label}`}
+        width={shots[0].width}
+        height={shots[0].height}
+        decoding="async"
+        class={shots[0].isMobile ? 'mobile-frame' : ''}
+      />
+    </div>
+  </section>
+
+  <article class="markdown-body">
+    <Content />
+  </article>
+
+  <div class="pager-row">
+    <div>
+      {prevEntry ? (
+        <a href={withBase(`/tabs/${prevEntry.data.slug}`)} class="btn btn-card-secondary">
+          پچھلا ٹیب: {prevEntry.data.title_ur}
+        </a>
+      ) : (
+        <a href={withBase('/#tabs')} class="btn btn-card-secondary">
+          تمام ٹیبز کی فہرست
+        </a>
+      )}
+    </div>
+    <div>
+      {nextEntry ? (
+        <a href={withBase(`/tabs/${nextEntry.data.slug}`)} class="btn btn-card-primary">
+          اگلا ٹیب: {nextEntry.data.title_ur}
+        </a>
+      ) : (
+        <a href={withBase('/demo')} class="btn btn-card-primary">
+          ڈیمو و رسائی کی درخواست
+        </a>
+      )}
+    </div>
+  </div>
+
+  <dialog id="shotLightbox" class="lightbox-dialog" aria-labelledby="lightboxTitle">
+    <div class="lightbox-header">
+      <strong id="lightboxTitle">{d.title_ur}</strong>
+      <button type="button" id="closeLightboxBtn" class="btn btn-card-secondary" style="padding: 4px 12px;">
+        بند کریں
+      </button>
+    </div>
+    <div class="lightbox-body">
+      <img
+        id="lightboxImg"
+        src={shots[0].resolvedSrc}
+        alt={d.title_ur}
+        width={shots[0].width}
+        height={shots[0].height}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </dialog>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('#shotSwitcher .shot-switch-btn');
+      var img = document.getElementById('activeShotImg');
+      var dialog = document.getElementById('shotLightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbTitle = document.getElementById('lightboxTitle');
+      var closeBtn = document.getElementById('closeLightboxBtn');
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-shot-src') || '';
+          var label = btn.getAttribute('data-shot-label') || '';
+          var isMob = btn.getAttribute('data-shot-mobile') === 'true';
+          var sw = btn.getAttribute('data-shot-width');
+          var sh = btn.getAttribute('data-shot-height');
+
+          btns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          if (img) {
+            img.src = src;
+            img.alt = label;
+            img.className = isMob ? 'mobile-frame' : '';
+            if (sw) img.setAttribute('width', sw);
+            if (sh) img.setAttribute('height', sh);
+          }
+          if (lbImg) lbImg.src = src;
+          if (lbTitle && label) lbTitle.textContent = label;
+        });
+      });
+
+      if (img && dialog) {
+        img.addEventListener('click', function () {
+          if (lbImg) lbImg.src = img.src;
+          if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          }
+        });
+      }
+
+      if (closeBtn && dialog) {
+        closeBtn.addEventListener('click', function () {
+          dialog.close();
+        });
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

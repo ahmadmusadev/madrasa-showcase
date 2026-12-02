@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../config/site';
+---
+
+<BaseLayout
+  title="صفحہ دستیاب نہیں"
+  description="مطلوبہ صفحہ اس ویب سائٹ پر دستیاب نہیں ہے۔"
+  noIndex={true}
+>
+  <section class="card" style="text-align: center; padding: 48px 24px; margin: 36px auto; max-width: 640px;">
+    <h1 style="font-size: 2rem; color: var(--accent); margin: 0 0 12px 0;">صفحہ موجود نہیں ہے</h1>
+    <p style="color: var(--muted); line-height: 1.8; margin: 0 0 24px 0;">
+      معذرت! آپ جس صفحے کو تلاش کر رہے ہیں وہ منتقل ہو چکا ہے یا موجود نہیں ہے۔ براہ کرم نیچے دیے گئے بٹن سے صفحہ اول یا ڈیمو صفحے پر جائیں۔
+    </p>
+    <div class="btn-row" style="justify-content: center;">
+      <a href={withBase('/')} class="btn btn-card-primary">صفحہ اول پر جائیں</a>
+      <a href={withBase('/demo')} class="btn btn-card-secondary">ڈیمو لنکس دیکھیں</a>
+    </div>
+  </section>
+</BaseLayout>

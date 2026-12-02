@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, withBase } from '../config/site';
+---
+
+<BaseLayout
+  title="مشورہ، تجویز اور رائے"
+  description="جامعہ حفظ منیجر کے فیچرز، ڈیزائن اور سہولیات کے بارے میں اپنی قیمتی رائے اور تجاویز ارسال کریں۔"
+  activeNav="feedback"
+>
+  <section class="page-banner">
+    <h1>مشورہ، تجویز اور قیمتی رائے</h1>
+    <p>
+      مدارس کی ضروریات کے مطابق سافٹ ویئر کو مزید بہتر بنانے کے لیے مہتممین، اساتذہ اور منتظمین کی تجاویز کا خیر مقدم کیا جاتا ہے۔
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">اپنا پیغام یا تجویز درج کریں</h2>
+
+    <div id="feedbackFormAlert" class="alert-banner" style="display: none;" role="alert"></div>
+
+    <form id="feedbackForm" novalidate>
+      <div class="form-grid">
+        <div style="position: fixed; top: 0; inset-inline-start: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden;" aria-hidden="true">
+          <label for="fbWebsite">ویب سائٹ</label>
+          <input id="fbWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fbName">نام *</label>
+          <input id="fbName" name="name" type="text" class="form-input" placeholder="آپ کا اسمِ گرامی" maxlength="100" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fbContact">فون یا ای میل (اختیاری)</label>
+          <input id="fbContact" name="phoneOrEmail" type="text" class="form-input" placeholder="0300-0000000 یا email@example.com" maxlength="120" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fbRole">عہدہ / ذمہ داری</label>
+          <select id="fbRole" name="role" class="form-select">
+            <option value="مہتمم">مہتمم / منتظمِ اعلیٰ</option>
+            <option value="ناظمِ تعلیمات">ناظمِ تعلیمات / امتحان</option>
+            <option value="معلم">معلم / قاری</option>
+            <option value="دفتری عملہ">حساب دار / دفتری عملہ</option>
+            <option value="دیگر">دیگر</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fbCategory">موضوع / زمرہ</label>
+          <select id="fbCategory" name="category" class="form-select">
+            <option value="نئی سہولت کی تجویز">نئی سہولت یا فیچر کی تجویز</option>
+            <option value="موجودہ ٹیب میں بہتری">کسی موجودہ ٹیب میں بہتری</option>
+            <option value="ڈیزائن و استعمال کا تجربہ">ڈیزائن اور استعمال میں آسانی</option>
+            <option value="عمومی رائے">عمومی رائے / سوال</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fbRating">مجموعی تاثر</label>
+          <select id="fbRating" name="rating" class="form-select">
+            <option value="بہترین">بہترین اور مفید</option>
+            <option value="بہت اچھا">بہت اچھا</option>
+            <option value="اچھا">اچھا</option>
+            <option value="مزید بہتری کی گنجائش">مزید بہتری کی گنجائش ہے</option>
+          </select>
+        </div>
+
+        <div class="form-group full-span">
+          <label class="form-label" for="fbMessage">تفصیلی پیغام یا تجویز *</label>
+          <textarea
+            id="fbMessage"
+            name="message"
+            rows="5"
+            maxlength="1000"
+            class="form-textarea"
+            placeholder="اپنی تجویز، کسی خاص ٹیب کے بارے میں سوال یا بہتری کا نکتہ واضح الفاظ میں تحریر فرمائیں..."
+            required
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" id="fbSubmitBtn" class="btn btn-card-primary">تجویز ارسال کریں</button>
+        <button type="button" id="copyFeedbackBtn" class="btn btn-card-secondary" style="display: none;">
+          پیغام کاپی کریں
+        </button>
+        <a id="whatsappFeedbackBtn" class="btn btn-secondary" style="display: none;" target="_blank" rel="noopener noreferrer">
+          واٹس ایپ پر رائے بھیجیں
+        </a>
+        <a href={withBase('/demo')} class="btn btn-card-secondary">ڈیمو و رسائی صفحہ</a>
+      </div>
+    </form>
+  </section>
+
+  <script is:inline define:vars={{ supabaseUrl: siteConfig.supabaseUrl, supabaseAnonKey: siteConfig.supabaseAnonKey, whatsappContact: siteConfig.whatsappContact }}>
+    (function () {
+      var form = document.getElementById('feedbackForm');
+      var submitBtn = document.getElementById('fbSubmitBtn');
+      var alertBox = document.getElementById('feedbackFormAlert');
+      var copyBtn = document.getElementById('copyFeedbackBtn');
+      var waBtn = document.getElementById('whatsappFeedbackBtn');
+      var lastText = '';
+      var RATE_KEY = 'showcase-feedback-last-ts';
+
+      function showAlert(type, msg) {
+        if (!alertBox) return;
+        alertBox.className = 'alert-banner ' + (type === 'error' ? 'alert-error' : 'alert-success');
+        alertBox.textContent = msg;
+        alertBox.style.display = 'block';
+      }
+
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var honeypot = (form.website && form.website.value || '').trim();
+          if (honeypot) {
+            showAlert('success', 'آپ کا پیغام موصول ہو گیا ہے۔');
+            return;
+          }
+
+          try {
+            var lastTs = Number(localStorage.getItem(RATE_KEY) || 0);
+            if (lastTs && Date.now() - lastTs < 60000) {
+              showAlert('error', 'براہ کرم دوبارہ تجویز بھیجنے سے پہلے 1 منٹ انتظار کریں۔');
+              return;
+            }
+          } catch {}
+
+          var data = {
+            name: (form.name.value || '').trim(),
+            phoneOrEmail: (form.phoneOrEmail && form.phoneOrEmail.value || '').trim(),
+            role: form.role.value,
+            category: form.category.value,
+            rating: form.rating.value,
+            message: (form.message.value || '').trim()
+          };
+
+          if (!data.name || !data.message) {
+            showAlert('error', 'براہ کرم اپنا نام اور تفصیلی پیغام لازمی درج کریں۔');
+            return;
+          }
+          if (data.name.length > 100 || data.phoneOrEmail.length > 120 || data.message.length > 1000) {
+            showAlert('error', 'درج کردہ متن مقررہ حد سے زیادہ طویل ہے۔ براہ کرم مختصر کریں۔');
+            return;
+          }
+
+          lastText = [
+            'تجویز و رائے — جامعہ حفظ منیجر',
+            'نام: ' + data.name,
+            data.phoneOrEmail ? ('رابطہ: ' + data.phoneOrEmail) : null,
+            'عہدہ: ' + data.role,
+            'زمرہ: ' + data.category,
+            'مجموعی تاثر: ' + data.rating,
+            'پیغام: ' + data.message
+          ].filter(Boolean).join('\n');
+
+          var fullMessage = '[عہدہ: ' + data.role + ' | تاثر: ' + data.rating + ']\n' + data.message;
+          if (fullMessage.length > 1500) {
+            fullMessage = fullMessage.slice(0, 1500);
+          }
+
+          if (submitBtn) submitBtn.disabled = true;
+          var savedToDb = false;
+
+          try {
+            var res = await fetch(supabaseUrl + '/rest/v1/feedback', {
+              method: 'POST',
+              headers: {
+                apikey: supabaseAnonKey,
+                Authorization: 'Bearer ' + supabaseAnonKey,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                name: data.name,
+                phone_or_email: data.phoneOrEmail || null,
+                feedback_type: data.category,
+                message: fullMessage
+              })
+            });
+            savedToDb = res.ok;
+          } catch {}
+
+          if (submitBtn) submitBtn.disabled = false;
+
+          if (savedToDb) {
+            try { localStorage.setItem(RATE_KEY, String(Date.now())); } catch {}
+            showAlert('success', 'آپ کی تجویز کامیابی سے سرور پر محفوظ ہو گئی ہے۔ جزاکم اللہ خیرا۔');
+          } else {
+            showAlert('error', 'اس وقت سرور پر تجویز محفوظ نہیں ہو سکی۔ براہ کرم نیچے دیے گئے بٹن سے پیغام کاپی کر کے واٹس ایپ پر بھیج دیں۔');
+          }
+
+          if (copyBtn) copyBtn.style.display = 'inline-flex';
+          if (waBtn && whatsappContact) {
+            var waUrl = 'https://wa.me/' + encodeURIComponent(whatsappContact) + '?text=' + encodeURIComponent(lastText);
+            waBtn.setAttribute('href', waUrl);
+            waBtn.style.display = 'inline-flex';
+          }
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async function () {
+          if (!lastText) return;
+          try {
+            await navigator.clipboard.writeText(lastText);
+            showAlert('success', 'آپ کی رائے کا مکمل متن کاپی ہو گیا ہے۔');
+          } catch {
+            showAlert('error', 'کاپی کرنے میں دشواری پیش آئی، براہ کرم متن دستی طور پر نقل فرمائیں۔');
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

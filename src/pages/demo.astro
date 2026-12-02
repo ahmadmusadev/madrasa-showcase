@@ -1,0 +1,328 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, withBase } from '../config/site';
+---
+
+<BaseLayout
+  title="ڈیمو لنکس اور رسائی کی درخواست"
+  description="جامعہ حفظ منیجر کے مہتمم اور استاد کرداروں کے عملی ڈیمو لنکس اور نئے مدرسے کے لیے رسائی کی درخواست۔"
+  activeNav="demo"
+>
+  <section class="page-banner">
+    <h1>لائیو ڈیمو لنکس اور رسائی کی درخواست</h1>
+    <p>
+      اصل سافٹ ویئر کا پتہ صرف رجسٹرڈ مدارس کو ذاتی طور پر دیا جاتا ہے۔ یہاں مہتمم (ایڈمن) اور استاد (معلم) کے کرداروں کے لیے الگ الگ لائیو ڈیمو لنکس موجود ہیں تاکہ آپ سافٹ ویئر کا عملی جائزہ لے سکیں۔ مرکزی سپر ایڈمن پینل حفاظت کے پیشِ نظر لائیو ڈیمو میں شامل نہیں، تاہم اس کا تعارف اور اسکرین شاٹس ویب سائٹ پر ملاحظہ کیے جا سکتے ہیں۔
+    </p>
+  </section>
+
+  <section style="margin-bottom: 26px;">
+    <h2 class="section-heading">لائیو ڈیمو کردار منتخب کریں</h2>
+    <div class="tabs-grid">
+      {siteConfig.demoRoles.map((role) => (
+        <article class="card" style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <h3 style="margin: 0; font-size: 1.22rem; color: var(--accent);">{role.title}</h3>
+            <span class="role-badge">{role.badge}</span>
+          </div>
+          <p style="margin: 0; color: var(--muted); flex: 1;">
+            {role.description}
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+            <a
+              href={role.url}
+              class="btn btn-card-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="width: 100%;"
+            >
+              {role.btnLabel}
+            </a>
+            <a
+              href={withBase(role.relatedTabPath)}
+              class="btn btn-card-secondary"
+              style="width: 100%;"
+            >
+              متعلقہ ٹیب کی تفصیل دیکھیں
+            </a>
+          </div>
+        </article>
+      ))}
+      <article class="card" style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <h3 style="margin: 0; font-size: 1.22rem; color: var(--accent);">سپر ایڈمن (مرکزی نگرانی)</h3>
+          <span class="role-badge">تعارفی جائزہ</span>
+        </div>
+        <p style="margin: 0; color: var(--muted); flex: 1;">
+          مرکزی انتظامی سطح پر متعدد مدارس کی نگرانی، نئے ادارے کے اندراج اور طلباء کی حد بندی کے اختیارات کے اسکرین شاٹس اور تفصیل تعارفی صفحے پر موجود ہیں۔ حفاظت کے باعث سپر ایڈمن کا عملی ڈیمو بند رکھا گیا ہے۔
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+          <a
+            href={withBase('/tabs/super-admin')}
+            class="btn btn-card-secondary"
+            style="width: 100%;"
+          >
+            سپر ایڈمن کا تعارف اور اسکرین شاٹس دیکھیں
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="card" style="margin-bottom: 24px;">
+    <h2 class="section-heading" style="font-size: 1.15rem;">اصل سافٹ ویئر تک رسائی، پرائسنگ اور شرائط</h2>
+    <p style="margin: 0 0 12px 0; color: var(--muted); line-height: 1.8;">
+      اصل سافٹ ویئر میں لاگ ان کا لنک عوامی ویب سائٹ پر شامل نہیں کیا گیا؛ جب آپ اپنے مدرسے کے لیے رجسٹریشن مکمل کروائیں گے تو آپ کو اپنا علیحدہ کھاتہ اور نجی لنک فراہم کیا جائے گا۔ 50 طلباء تک مکتب پلان مفت دستیاب ہے، جبکہ اس سے زائد طلباء کے لیے الگ پلان مقرر ہیں۔
+    </p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a href={withBase('/pricing')} class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.9rem;">
+        تمام قیمتیں اور ڈسکاؤنٹ پلان دیکھیں
+      </a>
+      <a href={withBase('/terms')} class="btn btn-card-secondary" style="padding: 6px 14px; font-size: 0.9rem;">
+        شرائط و ضوابط اور رازداری پڑھیں
+      </a>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2 class="section-heading">نئے مدرسے کے لیے رسائی کی درخواست</h2>
+    <p style="color: var(--muted); margin-top: 0;">
+      اگر ڈیمو دیکھنے کے بعد آپ اپنے مدرسے کو شامل کروانا چاہتے ہیں تو ذیل میں بنیادی معلومات درج فرمائیں۔
+    </p>
+
+    <div id="accessFormAlert" class="alert-banner" style="display: none;" role="alert"></div>
+
+    <form id="accessRequestForm" novalidate>
+      <div class="form-grid">
+        <div style="position: fixed; top: 0; inset-inline-start: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden;" aria-hidden="true">
+          <label for="reqWebsite">ویب سائٹ</label>
+          <input id="reqWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqFullName">درخواست گزار کا نام *</label>
+          <input id="reqFullName" name="fullName" type="text" class="form-input" placeholder="مثال: مولانا محمد عبداللہ" maxlength="100" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqMadrasaName">مدرسے کا نام *</label>
+          <input id="reqMadrasaName" name="madrasaName" type="text" class="form-input" placeholder="مثال: دارالعلوم جامعہ انوار القرآن" maxlength="150" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqEmail">ای میل ایڈریس *</label>
+          <input id="reqEmail" name="email" type="email" class="form-input" placeholder="name@example.com" maxlength="120" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqPhone">فون یا واٹس ایپ نمبر *</label>
+          <input id="reqPhone" name="phone" type="tel" class="form-input" placeholder="0300-0000000" maxlength="30" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqCity">شہر / ضلع *</label>
+          <input id="reqCity" name="city" type="text" class="form-input" placeholder="مثال: لاہور، راولپنڈی، کراچی" maxlength="100" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqPlan">مطلوبہ پلان / پیکیج</label>
+          <select id="reqPlan" name="selectedPlan" class="form-select">
+            <option value="ابتدائی / مکتب پلان (مفت - تا 50 طلباء)">ابتدائی / مکتب پلان (مفت - تا 50 طلباء)</option>
+            <option value="معیاری مدرسہ پلان (51 تا 150 طلباء)">معیاری مدرسہ پلان (51 تا 150 طلباء)</option>
+            <option value="بڑا جامعہ پلان (151 تا 300 طلباء)">بڑا جامعہ پلان (151 تا 300 طلباء)</option>
+            <option value="300 سے زائد طلباء (رابطہ کریں)">300 سے زائد طلباء (رابطہ کریں)</option>
+            <option value="سپر ایڈمن نیٹ ورک (ملٹی برانچ)">سپر ایڈمن نیٹ ورک (ملٹی برانچ)</option>
+            <option value="اپنی مرضی کا پیکیج و مشاورت">اپنی مرضی کا پیکیج و مشاورت</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqStudentCount">طلباء کی اندازاً تعداد</label>
+          <select id="reqStudentCount" name="studentCount" class="form-select">
+            <option value="50 تک">50 طلباء تک</option>
+            <option value="51 تا 150">51 تا 150 طلباء</option>
+            <option value="151 تا 300">151 تا 300 طلباء</option>
+            <option value="300 سے زائد">300 سے زائد طلباء</option>
+          </select>
+        </div>
+
+        <div class="form-group full-span">
+          <label class="form-label" for="reqNotes">اضافی تفصیل یا سوال</label>
+          <textarea id="reqNotes" name="notes" rows="4" maxlength="800" class="form-textarea" placeholder="اپنے مدرسے کی ضروریات یا کوئی خاص سوال یہاں لکھیں..."></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" id="accessSubmitBtn" class="btn btn-card-primary">درخواست ارسال کریں</button>
+        <button type="button" id="copyAccessBtn" class="btn btn-card-secondary" style="display: none;">
+          درخواست کا متن کاپی کریں
+        </button>
+        <a id="whatsappAccessBtn" class="btn btn-secondary" style="display: none;" target="_blank" rel="noopener noreferrer">
+          واٹس ایپ پر فوری ارسال کریں
+        </a>
+        <a href={withBase('/pricing')} class="btn btn-card-secondary">قیمتیں و پلان دیکھیں</a>
+      </div>
+    </form>
+  </section>
+
+  <script is:inline define:vars={{ supabaseUrl: siteConfig.supabaseUrl, supabaseAnonKey: siteConfig.supabaseAnonKey, whatsappContact: siteConfig.whatsappContact }}>
+    (function () {
+      var form = document.getElementById('accessRequestForm');
+      var submitBtn = document.getElementById('accessSubmitBtn');
+      var alertBox = document.getElementById('accessFormAlert');
+      var copyBtn = document.getElementById('copyAccessBtn');
+      var waBtn = document.getElementById('whatsappAccessBtn');
+      var planSelect = document.getElementById('reqPlan');
+      var countSelect = document.getElementById('reqStudentCount');
+      var lastSummaryText = '';
+      var RATE_KEY = 'showcase-access-last-ts';
+
+      // یو آر ایل پیرامیٹر سے پلان خودکار منتخب کرنا
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var planParam = params.get('plan');
+        if (planParam && planSelect) {
+          if (planParam === 'maktab-free') {
+            planSelect.value = 'ابتدائی / مکتب پلان (مفت - تا 50 طلباء)';
+            if (countSelect) countSelect.value = '50 تک';
+          } else if (planParam === 'standard-madrasa') {
+            planSelect.value = 'معیاری مدرسہ پلان (51 تا 150 طلباء)';
+            if (countSelect) countSelect.value = '51 تا 150';
+          } else if (planParam === 'large-jamia') {
+            planSelect.value = 'بڑا جامعہ پلان (151 تا 300 طلباء)';
+            if (countSelect) countSelect.value = '151 تا 300';
+          } else if (planParam === 'over-300' || planParam === 'custom-300-plus') {
+            planSelect.value = '300 سے زائد طلباء (رابطہ کریں)';
+            if (countSelect) countSelect.value = '300 سے زائد';
+          } else if (planParam === 'super-admin-network') {
+            planSelect.value = 'سپر ایڈمن نیٹ ورک (ملٹی برانچ)';
+          }
+        }
+      } catch (err) {}
+
+      function showAlert(type, msg) {
+        if (!alertBox) return;
+        alertBox.className = 'alert-banner ' + (type === 'error' ? 'alert-error' : 'alert-success');
+        alertBox.textContent = msg;
+        alertBox.style.display = 'block';
+      }
+
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var honeypot = (form.website && form.website.value || '').trim();
+          if (honeypot) {
+            showAlert('success', 'آپ کی درخواست موصول ہو گئی ہے۔');
+            return;
+          }
+
+          try {
+            var lastTs = Number(localStorage.getItem(RATE_KEY) || 0);
+            if (lastTs && Date.now() - lastTs < 60000) {
+              showAlert('error', 'براہ کرم نئی درخواست بھیجنے سے پہلے 1 منٹ انتظار کریں۔');
+              return;
+            }
+          } catch {}
+
+          var data = {
+            fullName: (form.fullName.value || '').trim(),
+            madrasaName: (form.madrasaName.value || '').trim(),
+            email: (form.email && form.email.value || '').trim(),
+            phone: (form.phone.value || '').trim(),
+            city: (form.city.value || '').trim(),
+            selectedPlan: form.selectedPlan ? form.selectedPlan.value : '—',
+            studentCount: form.studentCount.value,
+            notes: (form.notes.value || '').trim()
+          };
+
+          if (!data.fullName || !data.madrasaName || !data.email || !data.phone || !data.city) {
+            showAlert('error', 'براہ کرم نام، مدرسے کا نام، ای میل، فون نمبر اور شہر / ضلع لازمی درج کریں۔');
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+            showAlert('error', 'براہ کرم درست ای میل ایڈریس درج کریں۔');
+            return;
+          }
+          if (
+            data.fullName.length > 100 ||
+            data.madrasaName.length > 150 ||
+            data.email.length > 120 ||
+            data.phone.length > 30 ||
+            data.city.length > 100 ||
+            data.notes.length > 800
+          ) {
+            showAlert('error', 'درج کردہ متن مقررہ حد سے زیادہ طویل ہے۔ براہ کرم مختصر کریں۔');
+            return;
+          }
+
+          lastSummaryText = [
+            'رسائی کی درخواست — جامعہ حفظ منیجر',
+            'نام: ' + data.fullName,
+            'مدرسہ: ' + data.madrasaName,
+            'ای میل: ' + data.email,
+            'فون / واٹس ایپ: ' + data.phone,
+            'شہر / ضلع: ' + data.city,
+            'منتخب پلان: ' + data.selectedPlan,
+            'طلباء کی تعداد: ' + data.studentCount,
+            'تفصیل: ' + (data.notes || '—')
+          ].join('\n');
+
+          if (submitBtn) submitBtn.disabled = true;
+          var savedToDb = false;
+
+          try {
+            var res = await fetch(supabaseUrl + '/rest/v1/access_requests', {
+              method: 'POST',
+              headers: {
+                apikey: supabaseAnonKey,
+                Authorization: 'Bearer ' + supabaseAnonKey,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                madrasa_name: data.madrasaName,
+                district: data.city,
+                contact_name: data.fullName,
+                email: data.email,
+                phone: data.phone
+              })
+            });
+            savedToDb = res.ok;
+          } catch {}
+
+          if (submitBtn) submitBtn.disabled = false;
+
+          if (savedToDb) {
+            try { localStorage.setItem(RATE_KEY, String(Date.now())); } catch {}
+            showAlert(
+              'success',
+              'آپ کی درخواست کامیابی سے سرور پر محفوظ ہو گئی ہے۔ آپ نیچے دیے گئے بٹن سے واٹس ایپ پر فوری رابطہ بھی کر سکتے ہیں۔'
+            );
+          } else {
+            showAlert(
+              'error',
+              'اس وقت سرور پر درخواست محفوظ نہیں ہو سکی۔ براہ کرم نیچے دیے گئے بٹن سے متن کاپی کر کے واٹس ایپ پر ارسال کریں۔'
+            );
+          }
+
+          if (copyBtn) copyBtn.style.display = 'inline-flex';
+          if (waBtn && whatsappContact) {
+            var waUrl = 'https://wa.me/' + encodeURIComponent(whatsappContact) + '?text=' + encodeURIComponent(lastSummaryText);
+            waBtn.setAttribute('href', waUrl);
+            waBtn.style.display = 'inline-flex';
+          }
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async function () {
+          if (!lastSummaryText) return;
+          try {
+            await navigator.clipboard.writeText(lastSummaryText);
+            showAlert('success', 'درخواست کا مکمل متن کلپ بورڈ پر کاپی ہو گیا ہے۔');
+          } catch {
+            showAlert('error', 'خودکار کاپی ممکن نہ ہو سکی، براہ کرم معلومات دستی طور پر نقل فرمائیں۔');
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

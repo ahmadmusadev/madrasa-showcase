@@ -1,0 +1,334 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, withBase } from '../config/site';
+
+const allEntries = (await getCollection('tabs'))
+  .filter((entry) => entry.data.slug !== 'ai-ustad')
+  .sort((a, b) => a.data.order - b.data.order);
+
+const roleFilters = ['تمام ٹیبز', 'مہتمم', 'معلم', 'سپر ایڈمن', 'تمام صارفین'];
+---
+
+<BaseLayout
+  title="صفحہ اول"
+  description="جامعہ حفظ منیجر کے تمام ٹیبز، تعلیمی و انتظامی سہولیات، اسکرین شاٹس اور استعمال کا مکمل تعارف۔"
+  activeNav="home"
+>
+  <section class="page-banner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span>مدارسِ دینیہ اور شعبہِ حفظ و ناظرہ کا مکمل تعلیمی و انتظامی پورٹل</span>
+    </div>
+    <h1>{siteConfig.nameUr} — تعلیمی و انتظامی پورٹل</h1>
+    <p>
+      مدارسِ دینیہ اور شعبہِ حفظ و ناظرہ کے تمام انتظامی، تعلیمی، حاضری، فیس ریکارڈ، امتحانات، اسٹاف اور تنخواہ (پے رول) کے نظام کا جامع تعارف۔ خریداری یا شمولیت سے پہلے ہر ٹیب کا کام اور عملی اسکرین شاٹس دیکھیں۔
+    </p>
+    <div class="btn-row">
+      <a href="#tabs" class="btn btn-primary">تمام ٹیبز کا جائزہ لیں</a>
+      <a href={withBase('/demo')} class="btn btn-secondary">لائیو ڈیمو آزمائیں</a>
+      <a href={withBase('/pricing')} class="btn btn-outline-light">قیمتیں اور پلانز دیکھیں</a>
+    </div>
+  </section>
+
+  <section class="stats-grid" aria-label="سافٹ ویئر کی نمایاں خوبیاں">
+    <div class="stat-card stat-navy">
+      <div class="stat-value">{allEntries.length}</div>
+      <div class="stat-label">مکمل تعلیمی و انتظامی ماڈیولز</div>
+    </div>
+    <div class="stat-card stat-cerulean">
+      <div class="stat-value">RTL اردو</div>
+      <div class="stat-label">دائیں سے بائیں خطِ نستعلیق</div>
+    </div>
+    <div class="stat-card stat-periwinkle">
+      <div class="stat-value">A4 اور ایکسل</div>
+      <div class="stat-label">بلیک اینڈ وائٹ پرنٹ و ایکسپورٹ</div>
+    </div>
+    <div class="stat-card stat-ice">
+      <div class="stat-value">دن و رات</div>
+      <div class="stat-label">ڈارک و لائٹ موڈ اور موبائل موزونیت</div>
+    </div>
+  </section>
+
+  <section id="tabs">
+    <h2 class="section-heading">سافٹ ویئر کے تمام ٹیبز اور شعبہ جات</h2>
+
+    <div class="tabs-controls">
+      <div class="filter-pills" id="roleFilterGroup" role="group" aria-label="کردار کے مطابق فلٹر">
+        {roleFilters.map((role, idx) => (
+          <button
+            type="button"
+            class={`filter-pill ${idx === 0 ? 'active' : ''}`}
+            data-role-filter={role}
+          >
+            {role}
+          </button>
+        ))}
+      </div>
+
+      <input
+        type="search"
+        id="tabSearchInput"
+        class="search-input"
+        placeholder="ٹیب یا سہولت تلاش کریں..."
+        aria-label="ٹیب یا سہولت تلاش کریں"
+      />
+    </div>
+
+    <div class="tabs-grid" id="tabsGrid">
+      {allEntries.map((entry, idx) => {
+        const d = entry.data;
+        const href = withBase(`/tabs/${d.slug}`);
+        const thumb = withBase(d.desktop_screenshot);
+        const thumbWidth = 1280;
+        const thumbHeight = d.desktop_screenshot.includes('dashboard-desktop') ? 1991 : 820;
+        return (
+          <article
+            class="tab-card"
+            data-roles={d.roles.join(',')}
+            data-search={`${d.title_ur} ${d.summary_ur} ${d.roles.join(' ')}`.toLowerCase()}
+          >
+            <a href={href} class="tab-thumb-wrap" tabindex="-1">
+              <img
+                src={thumb}
+                alt={`${d.title_ur} کا کمپیوٹر اسکرین شاٹ`}
+                width={thumbWidth}
+                height={thumbHeight}
+                loading={idx < 3 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </a>
+            <div class="tab-card-body">
+              <div class="tab-card-meta">
+                <span class="order-badge">شمار {d.order}</span>
+                <div class="role-badges">
+                  {d.roles.map((r) => (
+                    <span class="role-badge">{r}</span>
+                  ))}
+                </div>
+              </div>
+              <h3 class="tab-card-title">
+                <a href={href}>{d.title_ur}</a>
+              </h3>
+              <p class="tab-card-summary">{d.summary_ur}</p>
+              <div>
+                <a href={href} class="btn btn-card-primary" style="width: 100%;">
+                  مکمل تفصیلات اور اسکرین شاٹس دیکھیں
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div id="noTabsMatch" class="alert-banner alert-info" style="display: none; margin-top: 16px;">
+      منتخب کردہ فلٹر یا تلاش کے مطابق کوئی ٹیب نہیں ملا۔
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2 class="section-heading">مختلف صارفین (کرداروں) کے اختیارات کا موازنہ</h2>
+    <div class="table-responsive">
+      <table class="rtl-table">
+        <thead>
+          <tr>
+            <th>سافٹ ویئر کا شعبہ / ٹیب</th>
+            <th>سپر ایڈمن</th>
+            <th>مہتمم (ایڈمن)</th>
+            <th>معلم (استاد)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>سپر ایڈمن ڈیش بورڈ (نیا مدرسہ، معطلی و حذف)</td>
+            <td>مکمل اختیار</td>
+            <td>دستیاب نہیں</td>
+            <td>دستیاب نہیں</td>
+          </tr>
+          <tr>
+            <td>ڈیش بورڈ (اعداد و شمار کا خلاصہ)</td>
+            <td>دستیاب</td>
+            <td>مکمل ادارہ</td>
+            <td>ادارے کا جائزہ</td>
+          </tr>
+          <tr>
+            <td>داخلہ جات اور کلاسز کا انتظام</td>
+            <td>دستیاب</td>
+            <td>مکمل اختیار</td>
+            <td>اندراج و مشاہدہ</td>
+          </tr>
+          <tr>
+            <td>فیس ریکارڈ، رسیدات اور رپورٹس</td>
+            <td>دستیاب</td>
+            <td>مکمل اختیار</td>
+            <td>دستیاب</td>
+          </tr>
+          <tr>
+            <td>حاضری (طلباء اور اسٹاف چیک ان/آؤٹ)</td>
+            <td>دستیاب</td>
+            <td>مکمل اختیار</td>
+            <td>طلباء و متعلقہ حاضری</td>
+          </tr>
+          <tr>
+            <td>جائزہ جات، امتحانات اور تعلیمی ریکارڈز</td>
+            <td>دستیاب</td>
+            <td>مکمل اختیار</td>
+            <td>اندراج و رپورٹس</td>
+          </tr>
+          <tr>
+            <td>اسٹاف کا انتظام اور معلم اکاؤنٹ بنانا</td>
+            <td>دستیاب</td>
+            <td>مکمل اختیار</td>
+            <td>صرف فہرست کا مشاہدہ</td>
+          </tr>
+          <tr>
+            <td>تنخواہ (پے رول)، ترتیبات و حتمی منظوری</td>
+            <td>دستیاب</td>
+            <td>مکمل اختیار</td>
+            <td>بند (حساس مالی شعبہ)</td>
+          </tr>
+          <tr>
+            <td>زیرِ غور و یادداشت اور اے آئی رہنما</td>
+            <td>دستیاب</td>
+            <td>مکمل اختیار</td>
+            <td>دستیاب</td>
+          </tr>
+          <tr>
+            <td><strong>عملی ڈیمو لنک (اپنی جگہ سے دیکھیں)</strong></td>
+            <td>
+              <a
+                href={withBase('/tabs/super-admin')}
+                class="btn btn-card-secondary"
+                style="padding: 6px 12px; font-size: 0.88rem;"
+              >
+                تعارفی تفصیل دیکھیں (ڈیمو بند)
+              </a>
+            </td>
+            <td>
+              <a
+                href={siteConfig.demoRoles.find((r) => r.key === 'mohtamim')?.url}
+                class="btn btn-card-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="padding: 6px 12px; font-size: 0.88rem;"
+              >
+                مہتمم ڈیمو کھولیں
+              </a>
+            </td>
+            <td>
+              <a
+                href={siteConfig.demoRoles.find((r) => r.key === 'teacher')?.url}
+                class="btn btn-card-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="padding: 6px 12px; font-size: 0.88rem;"
+              >
+                استاد ڈیمو کھولیں
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- پرائسنگ اور ڈسکاؤنٹ کی جھلک -->
+  <section class="card" style="margin-top: 24px; margin-bottom: 24px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+      <div>
+        <h2 class="section-heading" style="margin: 0; font-size: 1.35rem;">پرائسنگ پلانز اور فیس ڈھانچہ</h2>
+        <p style="margin: 4px 0 0 0; color: var(--muted); font-size: 0.95rem;">
+          50 طلباء تک مکتب پلان مفت دستیاب ہے؛ 51 تا 150 اور 151 تا 300 طلباء کے لیے علیحدہ پلانز اور 300 سے زائد طلباء کے لیے رابطہ کریں۔ متعدد شاخوں کے لیے ملٹی برانچ پلان بھی موجود ہے۔
+        </p>
+      </div>
+      <a href={withBase('/pricing')} class="btn btn-card-primary">
+        مکمل پرائسنگ اور موازنہ دیکھیں
+      </a>
+    </div>
+
+    <div class="pricing-grid" style="margin-bottom: 16px;">
+      {siteConfig.pricingTiers.map((tier) => (
+        <div class={`pricing-card ${tier.isPopular ? 'popular' : ''}`}>
+          <div class="pricing-header">
+            <div class="pricing-badge-row">
+              <span class={`pricing-badge ${tier.isPopular ? 'accent' : ''}`}>{tier.badge}</span>
+              <span class="pricing-limit">{tier.studentLimitText}</span>
+            </div>
+            <h3 class="pricing-name" style="font-size: 1.15rem;">{tier.name}</h3>
+          </div>
+          <div class="pricing-amount-block" style="padding: 8px;">
+            <div class="pricing-number" style="font-size: 1.45rem;">
+              {tier.isFree ? '0 روپے' : `${tier.monthlyPrice.toLocaleString('ur-PK')} روپے`}
+            </div>
+            <div class="pricing-period" style="font-size: 0.82rem;">
+              {tier.isFree ? 'مفت پلان' : 'ماہانہ فیس'}
+            </div>
+          </div>
+          <p class="pricing-desc" style="font-size: 0.85rem; margin-bottom: 12px;">{tier.description}</p>
+          <div class="pricing-action">
+            <a href={withBase(`/demo?plan=${tier.id}`)} class={`btn ${tier.isPopular ? 'btn-popular-cta' : 'btn-card-primary'}`} style="font-size: 0.88rem; padding: 7px 12px;">
+              {tier.ctaLabel}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="discount-badge">17% سالانہ بچت</span>
+        <span style="font-weight: 700; font-size: 0.95rem;">سالانہ یکمشت ادائیگی پر 12 ماہ کی سروس 10 ماہ کی فیس میں</span>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <a href={withBase('/pricing')} class="btn btn-card-secondary" style="padding: 5px 12px; font-size: 0.86rem;">تفصیلات</a>
+        <a href={withBase('/terms')} class="btn btn-card-secondary" style="padding: 5px 12px; font-size: 0.86rem;">شرائط و ضوابط</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var filterBtns = document.querySelectorAll('[data-role-filter]');
+      var searchInput = document.getElementById('tabSearchInput');
+      var cards = document.querySelectorAll('#tabsGrid .tab-card');
+      var emptyMsg = document.getElementById('noTabsMatch');
+      var activeRole = 'تمام ٹیبز';
+
+      function applyFilter() {
+        var q = searchInput ? (searchInput.value || '').trim().toLowerCase() : '';
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var roles = (card.getAttribute('data-roles') || '').split(',');
+          var hay = card.getAttribute('data-search') || '';
+          var roleOk = activeRole === 'تمام ٹیبز' || roles.indexOf(activeRole) !== -1;
+          var searchOk = !q || hay.indexOf(q) !== -1;
+          if (roleOk && searchOk) {
+            card.style.display = 'flex';
+            visible++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (emptyMsg) {
+          emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+        }
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeRole = btn.getAttribute('data-role-filter') || 'تمام ٹیبز';
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          applyFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+    })();
+  </script>
+</BaseLayout>

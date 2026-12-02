@@ -1,0 +1,15 @@
+{
+  "name": "madrasa-showcase",
+  "version": "1.0.0",
+  "description": "جامعہ حفظ منیجر — تعارفی ویب سائٹ",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --port 4321"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "astro": "^7.4.13"
+  }
+}

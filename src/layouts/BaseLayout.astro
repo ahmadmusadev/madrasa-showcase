@@ -1,0 +1,328 @@
+---
+import '../styles/global.css';
+import { siteConfig, withBase } from '../config/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'home' | 'tabs' | 'demo' | 'pricing' | 'terms' | 'feedback';
+  ogImage?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description = siteConfig.taglineUr,
+  activeNav = 'home',
+  ogImage = '/screenshots/dashboard-desktop.webp',
+  noIndex = false
+} = Astro.props;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.pathname;
+const resolvedOgImage = Astro.site
+  ? new URL(withBase(ogImage), Astro.site).toString()
+  : withBase(ogImage);
+---
+<!doctype html>
+<html lang="ur" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title} — {siteConfig.nameUr}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    <!-- سوشل میڈیا و واٹس ایپ شیئرنگ پریویو (OpenGraph) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={`${title} — ${siteConfig.nameUr}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={siteConfig.nameUr} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} — ${siteConfig.nameUr}`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href={withBase('/fonts/alvi-nastaleeq.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href={withBase('/styles/alvi-font.css')} />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('showcase-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href={withBase('/')}>
+          <span class="brand-title">{siteConfig.nameUr}</span>
+          <span class="brand-subtitle">{siteConfig.taglineUr}</span>
+        </a>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle-btn"
+            id="themeToggleBtn"
+            aria-label="تھیم تبدیل کریں"
+            title="تھیم تبدیل کریں"
+          >
+            <span class="theme-toggle-icon" id="themeToggleIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+            <span class="theme-toggle-text" id="themeToggleText">ڈارک</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mainNav"
+            aria-label="مینیو کھولیں"
+            title="مینیو"
+          >
+            <svg id="hamburgerIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="main-nav" id="mainNav" aria-label="مرکزی مینیو">
+          <a
+            href={withBase('/')}
+            class={`nav-link ${activeNav === 'home' ? 'active' : ''}`}
+          >
+            صفحہ اول
+          </a>
+          <a
+            href={withBase('/#tabs')}
+            class={`nav-link ${activeNav === 'tabs' ? 'active' : ''}`}
+          >
+            تمام ٹیبز اور شعبے
+          </a>
+          <a
+            href={withBase('/pricing')}
+            class={`nav-link ${activeNav === 'pricing' ? 'active' : ''}`}
+          >
+            قیمتیں و پلان
+          </a>
+          <a
+            href={withBase('/terms')}
+            class={`nav-link ${activeNav === 'terms' ? 'active' : ''}`}
+          >
+            شرائط و ضوابط
+          </a>
+          <a
+            href={withBase('/demo')}
+            class={`nav-link ${activeNav === 'demo' ? 'active' : ''}`}
+          >
+            ڈیمو و رسائی
+          </a>
+          <a
+            href={withBase('/feedback')}
+            class={`nav-link ${activeNav === 'feedback' ? 'active' : ''}`}
+          >
+            مشورہ و تجویز
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-bottom: 42px; flex: 1;">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-grid">
+          <!-- کالم 1: برانڈ، تعارف و رابطہ -->
+          <div class="footer-col footer-col-brand">
+            <div class="footer-brand">
+              <span class="footer-brand-title">{siteConfig.nameUr}</span>
+              <span class="footer-brand-badge">مدارسِ دینیہ کا نظام</span>
+            </div>
+            <p class="footer-tagline">
+              مدارسِ دینیہ، مکاتبِ قرآنیہ اور شعبہِ حفظ و ناظرہ کے تعلیمی و انتظامی امور کا جدید، منظم اور محفوظ کلاؤڈ پورٹل۔
+            </p>
+            <div class="footer-contact-box">
+              <span class="footer-contact-label">براہِ راست واٹس ایپ رابطہ و رہنمائی:</span>
+              <a
+                href={`https://wa.me/${siteConfig.whatsappContact}?text=${encodeURIComponent('السلام علیکم! جامعہ حفظ منیجر کے تعارفی پورٹل کے حوالے سے رہنمائی اور رجسٹریشن درکار ہے۔')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-whatsapp-pill"
+                aria-label="واٹس ایپ پر رابطہ کریں"
+              >
+                <span class="footer-pill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <span class="footer-pill-number">0317-9653496</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- کالم 2: اہم صفحات و نیویگیشن -->
+          <div class="footer-col">
+            <h3 class="footer-col-title">اہم صفحات و پورٹل لنکس</h3>
+            <ul class="footer-links-list">
+              <li>
+                <a href={withBase('/')} class="footer-link">
+                  <span class="footer-bullet">•</span>
+                  <span>صفحہ اول (ہوم پیج)</span>
+                </a>
+              </li>
+              <li>
+                <a href={withBase('/#tabs')} class="footer-link">
+                  <span class="footer-bullet">•</span>
+                  <span>تمام 13 ٹیبز اور شعبے</span>
+                </a>
+              </li>
+              <li>
+                <a href={withBase('/pricing')} class="footer-link">
+                  <span class="footer-bullet">•</span>
+                  <span>قیمتیں اور پرائسنگ پلانز</span>
+                </a>
+              </li>
+              <li>
+                <a href={withBase('/terms')} class="footer-link">
+                  <span class="footer-bullet">•</span>
+                  <span>شرائط و ضوابط اور پالیسی</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- کالم 3: سہولیات و رجسٹریشن -->
+          <div class="footer-col">
+            <h3 class="footer-col-title">سہولیات و رسائی</h3>
+            <ul class="footer-links-list">
+              <li>
+                <a href={withBase('/demo')} class="footer-link">
+                  <span class="footer-bullet">•</span>
+                  <span>آن لائن ڈیمو لاگ ان (تینوں کردار)</span>
+                </a>
+              </li>
+              <li>
+                <a href={withBase('/demo#requestForm')} class="footer-link">
+                  <span class="footer-bullet">•</span>
+                  <span>مدرسے کے لیے رسائی کی درخواست</span>
+                </a>
+              </li>
+              <li>
+                <a href={withBase('/feedback')} class="footer-link">
+                  <span class="footer-bullet">•</span>
+                  <span>مشورہ یا اصلاحی تجویز ارسال کریں</span>
+                </a>
+              </li>
+              <li>
+                <a href={withBase('/terms#security')} class="footer-link">
+                  <span class="footer-bullet">•</span>
+                  <span>ڈیٹا سیکیورٹی و رازداری کے قواعد</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- کالم 4: نمایاں جھلکیاں -->
+          <div class="footer-col">
+            <h3 class="footer-col-title">نمایاں خصوصیات</h3>
+            <div class="footer-highlights">
+              <div class="footer-highlight-card">
+                <span class="footer-highlight-tag">مفت آغاز</span>
+                <p>50 طلباء تک کے مکاتب اور مدارس کے لیے بنیادی سہولیات مفت دستیاب ہیں۔</p>
+              </div>
+              <div class="footer-highlight-card">
+                <span class="footer-highlight-tag">امانت داری</span>
+                <p>آپ کے مدرسے کا ریکارڈ اور تفصیلات شرائط و ضوابط کے مطابق محفوظ رکھی جاتی ہیں۔</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- نچلی پٹی و کاپی رائٹ -->
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <div class="footer-copyright">
+            © 2026 {siteConfig.nameUr} — تمام حقوق بحیثیتِ دینی و تعلیمی امانت محفوظ ہیں۔
+          </div>
+          <div class="footer-bottom-links">
+            <a href={withBase('/')}>صفحہ اول</a>
+            <span class="footer-sep">|</span>
+            <a href={withBase('/#tabs')}>تمام ٹیبز</a>
+            <span class="footer-sep">|</span>
+            <a href={withBase('/pricing')}>قیمتیں</a>
+            <span class="footer-sep">|</span>
+            <a href={withBase('/terms')}>شرائط و ضوابط</a>
+            <span class="footer-sep">|</span>
+            <a href={withBase('/demo')}>ڈیمو پورٹل</a>
+            <span class="footer-sep">|</span>
+            <a href={withBase('/feedback')}>رائے و تجویز</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('themeToggleBtn');
+        var navBtn = document.getElementById('mobileMenuBtn');
+        var nav = document.getElementById('mainNav');
+
+        var sunSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+        var moonSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+        function syncLabel() {
+          if (!btn) return;
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          var iconEl = document.getElementById('themeToggleIcon');
+          var textEl = document.getElementById('themeToggleText');
+          if (iconEl && textEl) {
+            iconEl.innerHTML = isDark ? sunSvg : moonSvg;
+            textEl.textContent = isDark ? 'لائٹ' : 'ڈارک';
+          }
+          btn.setAttribute('title', isDark ? 'روشن منظر (لائٹ) پر سوئچ کریں' : 'تاریک منظر (ڈارک) پر سوئچ کریں');
+        }
+        syncLabel();
+
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+              document.documentElement.removeAttribute('data-theme');
+              try { localStorage.setItem('showcase-theme', 'light'); } catch {}
+            } else {
+              document.documentElement.setAttribute('data-theme', 'dark');
+              try { localStorage.setItem('showcase-theme', 'dark'); } catch {}
+            }
+            syncLabel();
+          });
+        }
+
+        var menuBarsSvg = '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+        var menuCloseSvg = '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>';
+
+        if (navBtn && nav) {
+          navBtn.addEventListener('click', function () {
+            var open = nav.classList.toggle('open');
+            navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            navBtn.setAttribute('aria-label', open ? 'مینیو بند کریں' : 'مینیو کھولیں');
+            var hIcon = document.getElementById('hamburgerIcon');
+            if (hIcon) {
+              hIcon.innerHTML = open ? menuCloseSvg : menuBarsSvg;
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
