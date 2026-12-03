@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /live-demo/
+Disallow: /madrasa-showcase/live-demo/
 
 Sitemap: https://ahmadmusadev.github.io/madrasa-showcase/sitemap.xml

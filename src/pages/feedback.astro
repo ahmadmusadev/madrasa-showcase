@@ -164,6 +164,7 @@ import { siteConfig, withBase } from '../config/site';
 
           if (submitBtn) submitBtn.disabled = true;
           var savedToDb = false;
+          var dbErrorMsg = '';
 
           try {
             var res = await fetch(supabaseUrl + '/rest/v1/feedback', {
@@ -181,15 +182,31 @@ import { siteConfig, withBase } from '../config/site';
               })
             });
             savedToDb = res.ok;
+            if (!res.ok) {
+              var errJson = await res.json().catch(function () { return null; });
+              var rawMsg = (errJson && typeof errJson.message === 'string') ? errJson.message.trim() : '';
+              var errCode = (errJson && errJson.code) ? String(errJson.code) : '';
+              if (res.status === 429 || errCode === 'P0001' || rawMsg.indexOf('اندراجات') !== -1 || rawMsg.indexOf('کوشش کریں') !== -1) {
+                var cleanUrdu = rawMsg && /[\u0600-\u06FF]/.test(rawMsg)
+                  ? rawMsg
+                  : 'ایک مختصر وقفے میں بہت زیادہ تجاویز موصول ہوئی ہیں، براہ کرم کچھ دیر بعد دوبارہ کوشش کریں۔';
+                dbErrorMsg = 'معذرت! ' + cleanUrdu + ' آپ متبادل کے طور پر نیچے دیے گئے بٹن سے واٹس ایپ پر بھی رائے بھیج سکتے ہیں۔';
+              } else if (errCode === '23514' || /check constraint/i.test(rawMsg)) {
+                dbErrorMsg = 'درج کردہ پیغام یا نام مقررہ لمبائی کی حد سے مطابقت نہیں رکھتا۔ براہ کرم مختصر کر کے دوبارہ کوشش کریں۔';
+              }
+            }
           } catch {}
 
           if (submitBtn) submitBtn.disabled = false;
 
           if (savedToDb) {
             try { localStorage.setItem(RATE_KEY, String(Date.now())); } catch {}
-            showAlert('success', 'آپ کی تجویز کامیابی سے سرور پر محفوظ ہو گئی ہے۔ جزاکم اللہ خیرا۔');
+            showAlert('success', 'آپ کی تجویز موصول ہو گئی ہے۔ جزاکم اللہ خیرا۔');
           } else {
-            showAlert('error', 'اس وقت سرور پر تجویز محفوظ نہیں ہو سکی۔ براہ کرم نیچے دیے گئے بٹن سے پیغام کاپی کر کے واٹس ایپ پر بھیج دیں۔');
+            showAlert(
+              'error',
+              dbErrorMsg || 'اس وقت سرور پر تجویز محفوظ نہیں ہو سکی۔ براہ کرم نیچے دیے گئے بٹن سے پیغام کاپی کر کے واٹس ایپ پر بھیج دیں۔'
+            );
           }
 
           if (copyBtn) copyBtn.style.display = 'inline-flex';

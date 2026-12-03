@@ -157,7 +157,7 @@ import { siteConfig, withBase } from '../config/site';
           درخواست کا متن کاپی کریں
         </button>
         <a id="whatsappAccessBtn" class="btn btn-secondary" style="display: none;" target="_blank" rel="noopener noreferrer">
-          واٹس ایپ پر فوری ارسال کریں
+          واٹس ایپ پر ارسال کریں
         </a>
         <a href={withBase('/pricing')} class="btn btn-card-secondary">قیمتیں و پلان دیکھیں</a>
       </div>
@@ -268,6 +268,7 @@ import { siteConfig, withBase } from '../config/site';
 
           if (submitBtn) submitBtn.disabled = true;
           var savedToDb = false;
+          var dbErrorMsg = '';
 
           try {
             var res = await fetch(supabaseUrl + '/rest/v1/access_requests', {
@@ -286,6 +287,19 @@ import { siteConfig, withBase } from '../config/site';
               })
             });
             savedToDb = res.ok;
+            if (!res.ok) {
+              var errJson = await res.json().catch(function () { return null; });
+              var rawMsg = (errJson && typeof errJson.message === 'string') ? errJson.message.trim() : '';
+              var errCode = (errJson && errJson.code) ? String(errJson.code) : '';
+              if (res.status === 429 || errCode === 'P0001' || rawMsg.indexOf('اندراجات') !== -1 || rawMsg.indexOf('کوشش کریں') !== -1) {
+                var cleanUrdu = rawMsg && /[\u0600-\u06FF]/.test(rawMsg)
+                  ? rawMsg
+                  : 'ایک مختصر وقفے میں بہت زیادہ درخواستیں موصول ہوئی ہیں، براہ کرم کچھ دیر بعد دوبارہ کوشش کریں۔';
+                dbErrorMsg = 'معذرت! ' + cleanUrdu + ' آپ متبادل کے طور پر نیچے دیے گئے بٹن سے واٹس ایپ پر بھی رابطہ کر سکتے ہیں۔';
+              } else if (errCode === '23514' || /check constraint/i.test(rawMsg)) {
+                dbErrorMsg = 'درج کردہ معلومات مقررہ لمبائی یا فارمیٹ کے مطابق نہیں۔ براہ کرم کوائف درست کر کے دوبارہ کوشش کریں۔';
+              }
+            }
           } catch {}
 
           if (submitBtn) submitBtn.disabled = false;
@@ -294,12 +308,12 @@ import { siteConfig, withBase } from '../config/site';
             try { localStorage.setItem(RATE_KEY, String(Date.now())); } catch {}
             showAlert(
               'success',
-              'آپ کی درخواست کامیابی سے سرور پر محفوظ ہو گئی ہے۔ آپ نیچے دیے گئے بٹن سے واٹس ایپ پر فوری رابطہ بھی کر سکتے ہیں۔'
+              'آپ کی درخواست موصول ہو گئی ہے۔ آپ چاہیں تو نیچے دیے گئے بٹن سے متن کاپی کر سکتے ہیں یا واٹس ایپ پر بھی بھیج سکتے ہیں۔'
             );
           } else {
             showAlert(
               'error',
-              'اس وقت سرور پر درخواست محفوظ نہیں ہو سکی۔ براہ کرم نیچے دیے گئے بٹن سے متن کاپی کر کے واٹس ایپ پر ارسال کریں۔'
+              dbErrorMsg || 'اس وقت سرور پر درخواست محفوظ نہیں ہو سکی۔ براہ کرم نیچے دیے گئے بٹن سے متن کاپی کر کے واٹس ایپ پر ارسال کریں۔'
             );
           }
 
