@@ -129,8 +129,8 @@ const roleFilters = ['تمام ٹیبز', 'مہتمم', 'معلم', 'سپر ای
 
   <section class="section-block">
     <h2 class="section-heading">مختلف صارفین (کرداروں) کے اختیارات کا موازنہ</h2>
-    <div class="table-responsive">
-      <table class="rtl-table">
+    <div class="role-table-wrap">
+      <table class="role-table">
         <thead>
           <tr>
             <th>سافٹ ویئر کا شعبہ / ٹیب</th>
@@ -142,65 +142,64 @@ const roleFilters = ['تمام ٹیبز', 'مہتمم', 'معلم', 'سپر ای
         <tbody>
           <tr>
             <td>سپر ایڈمن ڈیش بورڈ (نیا مدرسہ، معطلی و حذف)</td>
-            <td>مکمل اختیار</td>
-            <td>دستیاب نہیں</td>
-            <td>دستیاب نہیں</td>
+            <td><span class="role-status-badge status-full">مکمل اختیار</span></td>
+            <td><span class="role-status-badge status-restricted">دستیاب نہیں</span></td>
+            <td><span class="role-status-badge status-restricted">دستیاب نہیں</span></td>
           </tr>
           <tr>
             <td>ڈیش بورڈ (اعداد و شمار کا خلاصہ)</td>
-            <td>دستیاب</td>
+            <td><span class="role-status-badge status-available">دستیاب</span></td>
             <td>مکمل ادارہ</td>
             <td>ادارے کا جائزہ</td>
           </tr>
           <tr>
             <td>داخلہ جات اور کلاسز کا انتظام</td>
-            <td>دستیاب</td>
-            <td>مکمل اختیار</td>
+            <td><span class="role-status-badge status-available">دستیاب</span></td>
+            <td><span class="role-status-badge status-full">مکمل اختیار</span></td>
             <td>اندراج و مشاہدہ</td>
           </tr>
           <tr>
             <td>فیس ریکارڈ، رسیدات اور رپورٹس</td>
-            <td>دستیاب</td>
-            <td>مکمل اختیار</td>
-            <td>دستیاب</td>
+            <td><span class="role-status-badge status-available">دستیاب</span></td>
+            <td><span class="role-status-badge status-full">مکمل اختیار</span></td>
+            <td><span class="role-status-badge status-available">دستیاب</span></td>
           </tr>
           <tr>
             <td>حاضری (طلباء اور اسٹاف چیک ان/آؤٹ)</td>
-            <td>دستیاب</td>
-            <td>مکمل اختیار</td>
+            <td><span class="role-status-badge status-available">دستیاب</span></td>
+            <td><span class="role-status-badge status-full">مکمل اختیار</span></td>
             <td>طلباء و متعلقہ حاضری</td>
           </tr>
           <tr>
             <td>جائزہ جات، امتحانات اور تعلیمی ریکارڈز</td>
-            <td>دستیاب</td>
-            <td>مکمل اختیار</td>
+            <td><span class="role-status-badge status-available">دستیاب</span></td>
+            <td><span class="role-status-badge status-full">مکمل اختیار</span></td>
             <td>اندراج و رپورٹس</td>
           </tr>
           <tr>
             <td>اسٹاف کا انتظام اور معلم اکاؤنٹ بنانا</td>
-            <td>دستیاب</td>
-            <td>مکمل اختیار</td>
+            <td><span class="role-status-badge status-available">دستیاب</span></td>
+            <td><span class="role-status-badge status-full">مکمل اختیار</span></td>
             <td>صرف فہرست کا مشاہدہ</td>
           </tr>
           <tr>
             <td>تنخواہ (پے رول)، ترتیبات و حتمی منظوری</td>
-            <td>دستیاب</td>
-            <td>مکمل اختیار</td>
-            <td>بند (حساس مالی شعبہ)</td>
+            <td><span class="role-status-badge status-available">دستیاب</span></td>
+            <td><span class="role-status-badge status-full">مکمل اختیار</span></td>
+            <td><span class="role-status-badge status-restricted">بند (حساس مالی شعبہ)</span></td>
           </tr>
           <tr>
             <td>زیرِ غور و یادداشت اور اے آئی رہنما</td>
-            <td>دستیاب</td>
-            <td>مکمل اختیار</td>
-            <td>دستیاب</td>
+            <td><span class="role-status-badge status-available">دستیاب</span></td>
+            <td><span class="role-status-badge status-full">مکمل اختیار</span></td>
+            <td><span class="role-status-badge status-available">دستیاب</span></td>
           </tr>
           <tr>
             <td><strong>عملی ڈیمو لنک (اپنی جگہ سے دیکھیں)</strong></td>
             <td>
               <a
                 href={withBase('/tabs/super-admin')}
-                class="btn btn-card-secondary"
-                style="padding: 6px 12px; font-size: 0.88rem;"
+                class="btn btn-card-secondary role-demo-btn"
               >
                 تعارفی تفصیل دیکھیں (ڈیمو بند)
               </a>
@@ -208,10 +207,9 @@ const roleFilters = ['تمام ٹیبز', 'مہتمم', 'معلم', 'سپر ای
             <td>
               <a
                 href={siteConfig.demoRoles.find((r) => r.key === 'mohtamim')?.url}
-                class="btn btn-card-primary"
+                class="btn btn-card-primary role-demo-btn"
                 target="_blank"
                 rel="noopener noreferrer"
-                style="padding: 6px 12px; font-size: 0.88rem;"
               >
                 مہتمم ڈیمو کھولیں
               </a>
@@ -219,10 +217,9 @@ const roleFilters = ['تمام ٹیبز', 'مہتمم', 'معلم', 'سپر ای
             <td>
               <a
                 href={siteConfig.demoRoles.find((r) => r.key === 'teacher')?.url}
-                class="btn btn-card-primary"
+                class="btn btn-card-primary role-demo-btn"
                 target="_blank"
                 rel="noopener noreferrer"
-                style="padding: 6px 12px; font-size: 0.88rem;"
               >
                 استاد ڈیمو کھولیں
               </a>
