@@ -17,6 +17,9 @@ import { siteConfig, withBase } from '../config/site';
 
   <section style="margin-bottom: 26px;">
     <h2 class="section-heading">لائیو ڈیمو کردار منتخب کریں</h2>
+    <div class="alert-banner alert-info" role="note" style="line-height: 1.85; font-weight: 600;">
+      <strong>ڈیمو سے متعلق ہدایت:</strong> ڈیمو میں تمام معلومات فرضی ہیں، براہِ کرم اپنے مدرسے کا اصل ڈیٹا درج نہ کریں۔ ڈیمو تمام زائرین کے لیے مشترک ہے اور ہر 4 گھنٹے بعد خود بخود صاف ہو جاتا ہے۔ ڈیمو میں درج کردہ کوئی معلومات محفوظ نہیں رہتیں۔
+    </div>
     <div class="tabs-grid">
       {siteConfig.demoRoles.map((role) => (
         <article class="card" style="display: flex; flex-direction: column; gap: 12px;">
@@ -149,6 +152,15 @@ import { siteConfig, withBase } from '../config/site';
           <label class="form-label" for="reqNotes">اضافی تفصیل یا سوال</label>
           <textarea id="reqNotes" name="notes" rows="4" maxlength="800" class="form-textarea" placeholder="اپنے مدرسے کی ضروریات یا کوئی خاص سوال یہاں لکھیں..."></textarea>
         </div>
+
+        <div class="form-group full-span">
+          <label for="reqTermsAgree" style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: 700; color: var(--text); line-height: 1.7;">
+            <input id="reqTermsAgree" type="checkbox" required style="margin-top: 5px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent); cursor: pointer;" />
+            <span>
+              میں <a href={withBase('/terms')} style="color: var(--accent); text-decoration: underline; font-weight: 800;">شرائط و ضوابط</a> سے متفق ہوں *
+            </span>
+          </label>
+        </div>
       </div>
 
       <div class="btn-row">
@@ -251,6 +263,12 @@ import { siteConfig, withBase } from '../config/site';
             data.notes.length > 800
           ) {
             showAlert('error', 'درج کردہ متن مقررہ حد سے زیادہ طویل ہے۔ براہ کرم مختصر کریں۔');
+            return;
+          }
+
+          var termsCheckbox = document.getElementById('reqTermsAgree');
+          if (!termsCheckbox || !termsCheckbox.checked) {
+            showAlert('error', 'درخواست ارسال کرنے سے پہلے شرائط و ضوابط سے اتفاق کا خانہ منتخب کرنا ضروری ہے۔');
             return;
           }
 
