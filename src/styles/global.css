@@ -1165,6 +1165,48 @@ html[data-theme="dark"] .role-status-badge.status-available {
   white-space: normal;
 }
 
+/* پرائسنگ صفحے کا تقابلی جدول (.pricing-table) — چوڑائی و اسکرول .table-responsive / .rtl-table سے جوں کا توں */
+.pricing-table-wrap {
+  border-color: #cbd5e1;
+}
+
+html[data-theme="dark"] .pricing-table-wrap {
+  border-color: #52525b;
+}
+
+table.rtl-table.pricing-table th,
+table.rtl-table.pricing-table td {
+  border-bottom-color: #cbd5e1;
+  border-inline-end: 1px solid #cbd5e1;
+}
+
+html[data-theme="dark"] table.rtl-table.pricing-table th,
+html[data-theme="dark"] table.rtl-table.pricing-table td {
+  border-bottom-color: #52525b;
+  border-inline-end-color: #52525b;
+}
+
+table.rtl-table.pricing-table thead th {
+  background: #0d3b66;
+  color: #ffffff;
+  border-bottom: 2px solid #092b4c;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+html[data-theme="dark"] table.rtl-table.pricing-table thead th {
+  background: #141417;
+  color: #ffffff;
+  border-bottom: 2px solid #52525b;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+table.rtl-table.pricing-table thead th:last-child,
+table.rtl-table.pricing-table tbody td:last-child,
+html[data-theme="dark"] table.rtl-table.pricing-table thead th:last-child,
+html[data-theme="dark"] table.rtl-table.pricing-table tbody td:last-child {
+  border-inline-end: none;
+}
+
 /* اسکرین شاٹ گیلری */
 .shot-viewer-card {
   background: var(--card);

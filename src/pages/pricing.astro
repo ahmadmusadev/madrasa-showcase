@@ -146,8 +146,8 @@ const discounts = siteConfig.discountOffers;
       ایک نظر میں دیکھیں کہ کس پلان میں کون کون سی سہولیات اور دائرہ کار دستیاب ہے:
     </p>
 
-    <div class="table-responsive">
-      <table class="rtl-table">
+    <div class="table-responsive pricing-table-wrap">
+      <table class="rtl-table pricing-table">
         <thead>
           <tr>
             <th style="min-width: 170px;">سہولت / فیچر</th>
@@ -174,17 +174,17 @@ const discounts = siteConfig.discountOffers;
           </tr>
           <tr>
             <td><strong>داخلہ و یومیہ حاضری</strong></td>
-            <td>مکمل دستیاب</td>
-            <td>مکمل دستیاب</td>
-            <td>مکمل دستیاب</td>
+            <td><span class="role-status-badge status-available"><svg class="role-badge-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" /></svg>مکمل دستیاب</span></td>
+            <td><span class="role-status-badge status-available"><svg class="role-badge-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" /></svg>مکمل دستیاب</span></td>
+            <td><span class="role-status-badge status-available"><svg class="role-badge-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" /></svg>مکمل دستیاب</span></td>
             <td>ہر شاخ میں آزادانہ</td>
           </tr>
           <tr>
             <td><strong>ماہانہ تعلیمی جائزہ (سبق، سبقی، منزل)</strong></td>
-            <td>دستیاب</td>
-            <td>دستیاب</td>
-            <td>دستیاب</td>
-            <td>دستیاب</td>
+            <td><span class="role-status-badge status-available"><svg class="role-badge-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" /></svg>دستیاب</span></td>
+            <td><span class="role-status-badge status-available"><svg class="role-badge-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" /></svg>دستیاب</span></td>
+            <td><span class="role-status-badge status-available"><svg class="role-badge-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" /></svg>دستیاب</span></td>
+            <td><span class="role-status-badge status-available"><svg class="role-badge-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" /></svg>دستیاب</span></td>
           </tr>
           <tr>
             <td><strong>فیس کارڈز و بقایا جات رسیدیں</strong></td>
@@ -202,9 +202,9 @@ const discounts = siteConfig.discountOffers;
           </tr>
           <tr>
             <td><strong>اساتذہ کی تنخواہ (پے رول)</strong></td>
-            <td>دستیاب نہیں</td>
-            <td>مکمل دستیاب</td>
-            <td>مکمل دستیاب</td>
+            <td><span class="role-status-badge status-restricted"><svg class="role-badge-icon icon-cross" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" /></svg>دستیاب نہیں</span></td>
+            <td><span class="role-status-badge status-available"><svg class="role-badge-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" /></svg>مکمل دستیاب</span></td>
+            <td><span class="role-status-badge status-available"><svg class="role-badge-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" /></svg>مکمل دستیاب</span></td>
             <td>تمام شاخوں کا پے رول</td>
           </tr>
           <tr>
@@ -216,16 +216,16 @@ const discounts = siteConfig.discountOffers;
           </tr>
           <tr>
             <td><strong>مرکزی سپر ایڈمن ڈیش بورڈ</strong></td>
-            <td>دستیاب نہیں</td>
-            <td>دستیاب نہیں</td>
-            <td>دستیاب نہیں</td>
+            <td><span class="role-status-badge status-restricted"><svg class="role-badge-icon icon-cross" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" /></svg>دستیاب نہیں</span></td>
+            <td><span class="role-status-badge status-restricted"><svg class="role-badge-icon icon-cross" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" /></svg>دستیاب نہیں</span></td>
+            <td><span class="role-status-badge status-restricted"><svg class="role-badge-icon icon-cross" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" /></svg>دستیاب نہیں</span></td>
             <td>مکمل خودمختار کنٹرول</td>
           </tr>
           <tr>
             <td><strong>نئی شاخیں بنانا و معطل کرنا</strong></td>
-            <td>دستیاب نہیں</td>
-            <td>دستیاب نہیں</td>
-            <td>دستیاب نہیں</td>
+            <td><span class="role-status-badge status-restricted"><svg class="role-badge-icon icon-cross" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" /></svg>دستیاب نہیں</span></td>
+            <td><span class="role-status-badge status-restricted"><svg class="role-badge-icon icon-cross" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" /></svg>دستیاب نہیں</span></td>
+            <td><span class="role-status-badge status-restricted"><svg class="role-badge-icon icon-cross" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" /></svg>دستیاب نہیں</span></td>
             <td>مکمل اختیار</td>
           </tr>
           <tr>
